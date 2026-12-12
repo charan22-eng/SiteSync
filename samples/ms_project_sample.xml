@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>Synthetic Control Building</Name>
+  <ExtendedAttributes>
+    <ExtendedAttribute><FieldID>188743731</FieldID><FieldName>Text1</FieldName><Alias>Discipline</Alias></ExtendedAttribute>
+    <ExtendedAttribute><FieldID>188743734</FieldID><FieldName>Text2</FieldName><Alias>Location</Alias></ExtendedAttribute>
+  </ExtendedAttributes>
+  <Tasks>
+    <Task>
+      <UID>7</UID><Name>Control building electrical works</Name><WBS>1.1.1.1</WBS><OutlineLevel>4</OutlineLevel>
+      <Start>2026-12-10T08:00:00</Start><Finish>2026-12-15T17:00:00</Finish><Summary>1</Summary>
+    </Task>
+    <Task>
+      <UID>34</UID><Name>Install cable trays level 3</Name><WBS>1.1.1.1.2</WBS><OutlineLevel>5</OutlineLevel>
+      <Start>2026-12-12T08:00:00</Start><Finish>2026-12-15T17:00:00</Finish>
+      <ExtendedAttribute><FieldID>188743731</FieldID><Value>Electrical</Value></ExtendedAttribute>
+      <ExtendedAttribute><FieldID>188743734</FieldID><Value>Control Building</Value></ExtendedAttribute>
+      <Baseline><Number>0</Number><Start>2026-12-10T08:00:00</Start><Finish>2026-12-14T17:00:00</Finish></Baseline>
+    </Task>
+  </Tasks>
+</Project>

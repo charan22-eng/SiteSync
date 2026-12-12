@@ -1,0 +1,34 @@
+ERMHDR	23.12	2026-12-10	Project	SITESYNC-PUBLIC	Pilot	USD
+%T	PROJECT
+%F	proj_id	proj_short_name	last_recalc_date
+%R	77	NYC-PARKS-PILOT	2026-12-10
+%T	PROJWBS
+%F	wbs_id	proj_id	parent_wbs_id	wbs_short_name	wbs_name
+%R	1	77		NYC-PILOT	Public park projects
+%R	2	77	1	DPR	NYC Parks
+%R	3	77	2	CAPITAL	Capital works
+%R	4	77	3	CIVIL	Construction phases
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_code_type
+%R	10	Discipline
+%R	20	Location
+%T	ACTVCODE
+%F	actv_code_id	actv_code_type_id	short_name	actv_code_name
+%R	100	10	CIV	Civil
+%R	200	20	Bronx	Bronx
+%R	201	20	Queens	Queens
+%R	202	20	Manhattan	Manhattan
+%T	TASK
+%F	task_id	proj_id	wbs_id	task_code	task_name	task_type	status_code	target_start_date	target_end_date	complete_pct_type	act_start_date	act_end_date	phys_complete_pct
+%R	1000	77	4	NYC-5165	Van Cortlandt Park Greenhouse Reconstruction	TT_Task	TK_NotStart	2023-01-01	2025-01-01	CP_Phys			0
+%R	1001	77	4	NYC-7001	Socrates Sculpture Park Seawall Reconstruction (Hurricane Sandy)	TT_Task	TK_NotStart	2026-09-01	2027-09-01	CP_Phys			0
+%R	1002	77	4	NYC-1004	Riverside Park South West 69th Street Transfer Bridge Reconstruction	TT_Task	TK_NotStart	2025-01-01	2026-04-01	CP_Phys			0
+%T	TASKACTV
+%F	task_id	proj_id	actv_code_type_id	actv_code_id
+%R	1000	77	10	100
+%R	1000	77	20	200
+%R	1001	77	10	100
+%R	1001	77	20	201
+%R	1002	77	10	100
+%R	1002	77	20	202
+%E

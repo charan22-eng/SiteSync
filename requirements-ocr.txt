@@ -1,0 +1,2 @@
+# Optional on-device scan intake. The package includes its OCR models.
+rapidocr-onnxruntime==1.4.4

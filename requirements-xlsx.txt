@@ -1,0 +1,3 @@
+# Optional. CSV, diary and manual entry require only Python.
+openpyxl==3.1.5
+defusedxml==0.7.1

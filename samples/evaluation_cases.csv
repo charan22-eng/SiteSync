@@ -1,0 +1,25 @@
+reference,observed,team,zone,wbs,progress,activity,expected_wbs
+V-001,2026-12-06,Civil,North Pad,CIV.110,70,North trench excavated,CIV.110
+V-002,2026-12-09,Electrical,Control Building,ELE.310,30,Level 1 trays installed,ELE.310
+V-003,2026-12-08,Civil,North Pad,,45,Foundation concrete poured,CIV.120
+V-004,2026-12-09,Civil,North Pad,,45,Bolts for anchors installed,CIV.130
+V-005,2026-12-11,Civil,South Yard,,45,South trench backfilled,CIV.140
+V-006,2026-12-07,Mechanical,Utility Block,,45,Erection of line 24 cooling spools,MEC.210
+V-007,2026-12-09,Mechanical,Utility Block,,45,Line 25 steam piping welded,MEC.220
+V-008,2026-12-11,Mechanical,Utility Block,,45,Cooling line 24 pipe pressure testing,MEC.230
+V-009,2026-12-08,Electrical,Control Building,,45,Cable trays installed Lev-1,ELE.310
+V-010,2026-12-09,Electrical,Control Building,,45,Installed cable trays on level 2,ELE.320
+V-011,2026-12-11,Electrical,Control Building,,45,Control cabling pulled,ELE.330
+V-012,2026-12-09,Instrumentation,Utility Block,,45,Flow instruments calibrated,INS.410
+V-013,2026-12-12,Instrumentation,Utility Block,,45,Temperature instrument test,INS.420
+V-014,2026-12-09,Electrical,Control Building,,45,Installed cable tray,
+V-015,2026-12-10,Civil,North Pad,,45,Repainted field office sign,
+V-016,2026-12-08,Mechanical,Utility Block,MEC.999,60,Cooling pipe line 24 spool erected,
+V-017,2026-12-09,Electrical,Control Building,ELE.310,25,Pulled control cables,
+V-018,2026-12-09,Civil,South Yard,CIV.120,40,Foundation concrete poured,
+V-019,2026-12-09,Civil,North Pad,,45,Foundation pour and anchor bolts installation,
+V-020,2026-12-07,Mechanical,Utility Block,,45,Line 24 operation,MEC.210
+V-021,2026-12-09,Electrical,Control Building,,45,I/O commissioning,
+V-022,2026-12-10,Instrumentation,Utility Block,INS.410,85,Flow instruments calibration,INS.410
+V-023,2026-12-11,Mechanical,Utility Block,MEC.230,100,Pressure test cooling pipe line 24,MEC.230
+V-024,2026-12-10,Civil,North Pad,,45,Reinforcement inspection before foundation concrete pour,CIV.120

@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("/archivo-narrow.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("/public-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/space-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bone: #f5f3eb;
+  --paper: #fffef9;
+  --ink: #232438;
+  --muted: #545567;
+  --line: #d8ddd1;
+  --deep: #152b23;
+  --forest: #37478b;
+  --lime: #dcf49d;
+  --focus: #256b50;
+  --display: "Archivo Narrow", "Arial Narrow", "Segoe UI", sans-serif;
+  --body: "Public Sans", system-ui, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .62; }
+:is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--focus-ring, var(--focus));
+  outline-offset: 3px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  width: max-content;
+  font: 700 1.65rem/1 "Space Grotesk", var(--body);
+  letter-spacing: -.065em;
+  color: inherit;
+  text-decoration: none;
+}
+.wordmark img { display: block; flex: none; }
+.skip {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 10;
+  padding: .7rem 1rem;
+  transform: translateY(-200%);
+  border: 1px solid var(--forest);
+  border-radius: .4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.skip:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

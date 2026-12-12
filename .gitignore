@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+*.db
+*.db-wal
+*.db-shm
+.coverage
+.pytest_cache/
+playwright-report/
+
+# Separate ChatGPT Sites checkout and generated website build
+/public-demo/
+
+# Local environment configuration
+.env
+.env.*

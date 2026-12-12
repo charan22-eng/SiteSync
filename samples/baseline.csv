@@ -1,0 +1,13 @@
+Activity ID,Task Name,Discipline,Zone,Planned Start,Planned Finish,WBS Path,Level
+CIV.110,Excavate north trench,Civil,North Pad,2026-12-03,2026-12-06,DEMO / Execution / Civil / North Pad,L5
+CIV.120,Pour concrete foundations,Civil,North Pad,2026-12-06,2026-12-09,DEMO / Execution / Civil / North Pad / Foundations,L6
+CIV.130,Install anchor bolts,Civil,North Pad,2026-12-08,2026-12-11,DEMO / Execution / Civil / North Pad / Foundations,L6
+CIV.140,Backfill south trench,Civil,South Yard,2026-12-10,2026-12-12,DEMO / Execution / Civil / South Yard,L5
+MEC.210,Erect cooling pipe line 24,Mechanical,Utility Block,2026-12-05,2026-12-09,DEMO / Execution / Mechanical / Utility Block / Piping,L6
+MEC.220,Weld steam pipe line 25,Mechanical,Utility Block,2026-12-07,2026-12-11,DEMO / Execution / Mechanical / Utility Block / Piping,L6
+MEC.230,Pressure test cooling pipe line 24,Mechanical,Utility Block,2026-12-10,2026-12-12,DEMO / Execution / Mechanical / Utility Block / Piping,L6
+ELE.310,Install cable tray level 1,Electrical,Control Building,2026-12-05,2026-12-10,DEMO / Execution / Electrical / Control Building,L5
+ELE.320,Install cable tray level 2,Electrical,Control Building,2026-12-06,2026-12-11,DEMO / Execution / Electrical / Control Building,L5
+ELE.330,Pull control cables,Electrical,Control Building,2026-12-09,2026-12-13,DEMO / Execution / Electrical / Control Building,L5
+INS.410,Calibrate flow instruments,Instrumentation,Utility Block,2026-12-08,2026-12-12,DEMO / Execution / Instrumentation / Utility Block,L5
+INS.420,Test temperature instruments,Instrumentation,Utility Block,2026-12-11,2026-12-14,DEMO / Execution / Instrumentation / Utility Block,L5

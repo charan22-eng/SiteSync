@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Connect daily reports, spreadsheets and site diaries to a project schedule. Review the evidence and verify Primavera P6 working-file updates.">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>SiteSync · From field to schedule</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/archivo-narrow.woff2">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/home.css">
+  <script defer src="/home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="rail header-inner">
+      <a class="wordmark" href="/" aria-label="SiteSync home"><img src="/icon.svg" alt="" width="34" height="34"><span>SiteSync</span></a>
+      <button class="menu-toggle" id="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#platform">Platform</a>
+        <a href="#pilot">P6 pilot</a>
+      </nav>
+      <a class="site-button dark header-cta" href="/workspace">Open workspace <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="rail opening">
+      <section class="site-hero" aria-labelledby="hero-title">
+        <img class="hero-photo" src="/viaduct.webp" width="1881" height="836" alt="" fetchpriority="high">
+        <div class="hero-copy">
+          <p class="overline">Infrastructure project controls</p>
+          <h1 id="hero-title"><span class="title-line"><span>From field</span></span> <span class="title-line"><span>to <em>schedule.</em></span></span></h1>
+          <p class="hero-summary">Turn daily reports and site diaries into schedule updates you can trace back to the work.</p>
+          <div class="site-actions">
+            <a class="site-button lime" href="/workspace">Open workspace <span aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-record">
+          <p class="record-label"><span>Sample activity</span><code>CIV.140</code></p>
+          <p class="record-title">Backfill south trench</p>
+          <dl>
+            <div><dt>Actual start</dt><dd>08:00</dd></div>
+            <div><dt>Actual finish</dt><dd>14:30</dd></div>
+            <div><dt>Source</dt><dd>Daily report</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <nav class="workrail" aria-label="Explore the workflow">
+        <a href="#capture"><span class="step-symbol" aria-hidden="true">↓</span><span><strong>Capture field reports</strong><small>Reports, diaries and spreadsheets</small></span><span class="step-arrow" aria-hidden="true">↘</span></a>
+        <a href="#review"><span class="step-symbol" aria-hidden="true">✓</span><span><strong>Review activity matches</strong><small>Confidence and source evidence</small></span><span class="step-arrow" aria-hidden="true">↘</span></a>
+        <a href="#publish"><span class="step-symbol" aria-hidden="true">⇄</span><span><strong>Verify schedule updates</strong><small>Primavera P6 file handoff</small></span><span class="step-arrow" aria-hidden="true">↘</span></a>
+      </nav>
+    </div>
+
+    <section id="workflow" class="rail site-section workflow" aria-labelledby="workflow-title" tabindex="-1">
+      <div class="section-intro">
+        <div>
+          <p class="overline">How it works</p>
+          <h2 id="workflow-title">Follow a field report<br class="wide-break"> through the schedule.</h2>
+        </div>
+        <p>Supervisors report what happened. SiteSync extracts the actuals and suggests a match. Planners can check the evidence before publishing updates.</p>
+      </div>
+      <div class="workflow-grid">
+        <div class="workflow-tabs" role="tablist" aria-label="Workflow stages" aria-orientation="vertical">
+          <button type="button" id="capture" role="tab" aria-controls="capture-panel" aria-selected="true"><span>Capture an observation</span><span aria-hidden="true">↗</span></button>
+          <button type="button" id="review" role="tab" aria-controls="review-panel" aria-selected="false" tabindex="-1"><span>Confirm the activity</span><span aria-hidden="true">↗</span></button>
+          <button type="button" id="publish" role="tab" aria-controls="publish-panel" aria-selected="false" tabindex="-1"><span>Publish and verify</span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="workflow-panels">
+          <div id="capture-panel" class="stage-panel" role="tabpanel" aria-labelledby="capture" tabindex="0">
+            <div class="stage-body">
+              <h3>Work with the reports crews already write.</h3>
+              <p>Upload a spreadsheet or diary, or describe the work in Time agent. SiteSync extracts reported dates, times and progress.</p>
+              <a class="quiet-link" href="/workspace#imports">Explore the sample files <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="stage-example">
+              <p class="example-label">Sample daily report <code>TXT</code></p>
+              <blockquote>“Civil at South Yard started backfilling the south trench at 08:00.”</blockquote>
+              <dl class="example-fields"><div><dt>Discipline</dt><dd>Civil</dd></div><div><dt>Event</dt><dd>Start</dd></div><div><dt>Site time</dt><dd>08:00</dd></div></dl>
+            </div>
+          </div>
+          <div id="review-panel" class="stage-panel" role="tabpanel" aria-labelledby="review" tabindex="0" hidden>
+            <div class="stage-body">
+              <h3>Give each observation a schedule activity.</h3>
+              <p>Compare suggested activity IDs and confidence scores with the original report. Approve a match, reassign it, or reject the observation.</p>
+              <a class="quiet-link" href="/workspace#review">Open the review queue <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="stage-example">
+              <p class="example-label">Sample match <code>CIV.140</code></p>
+              <p class="example-title">Backfill south trench</p>
+              <dl class="example-fields"><div><dt>Location</dt><dd>South Yard</dd></div><div><dt>Discipline</dt><dd>Civil</dd></div><div><dt>Match basis</dt><dd>Activity ID</dd></div></dl>
+            </div>
+          </div>
+          <div id="publish-panel" class="stage-panel" role="tabpanel" aria-labelledby="publish" tabindex="0" hidden>
+            <div class="stage-body">
+              <h3>Check the working file after handoff.</h3>
+              <p>Preview approved changes, publish a Primavera P6 XER working copy, and verify that a returned file matches the approved batch.</p>
+              <a class="quiet-link" href="/workspace#p6">Open P6 handoff <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="stage-example">
+              <p class="example-label">Public-data pilot <code>NYC-1004</code></p>
+              <p class="example-title">Riverside Transfer Bridge</p>
+              <dl class="example-fields"><div><dt>Actual finish</dt><dd>2026-07-01</dd></div><div><dt>Completion</dt><dd>100%</dd></div><div><dt>File read-back</dt><dd>Matched</dd></div></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform" class="rail site-section platform" aria-labelledby="platform-title" tabindex="-1">
+      <div class="platform-visual">
+        <img src="/site-supervisor.webp" width="1448" height="1086" alt="A site supervisor checks a tablet beside steel formwork on a bridge deck." loading="lazy">
+      </div>
+      <div class="platform-copy">
+        <p class="overline">For field teams and planners</p>
+        <h2 id="platform-title">Keep the evidence with the schedule.</h2>
+        <p>Connect work in the field to L5/L6 schedule activities, from the first observation to the next project’s plan.</p>
+        <div class="detail-links">
+          <a href="/workspace#field"><span><strong>Field controls</strong><small>Track weighted completion stages and open blockers.</small></span><span aria-hidden="true">↗</span></a>
+          <a href="/workspace#audit"><span><strong>Audit trail</strong><small>See which report changed an activity and who approved it.</small></span><span aria-hidden="true">↗</span></a>
+          <a href="/workspace#memory"><span><strong>Execution history</strong><small>Compare actual durations, delays and productivity across projects.</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="rail site-section" aria-labelledby="pilot-title" tabindex="-1">
+      <div class="pilot">
+        <div class="pilot-copy">
+          <p class="overline">NYC Parks public-data pilot</p>
+          <h2 id="pilot-title">A verified P6 handoff.</h2>
+          <p>SiteSync turned published construction records into a spreadsheet, a field note and a closeout diary. Four observations went through planner approval, and the three modeled activities matched the detached XER on read-back.</p>
+          <div class="site-actions">
+            <a class="site-button lime" href="/workspace#p6">Open P6 handoff <span aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="https://data.cityofnewyork.us/Recreation/Capital-Project-Tracker/4hcv-tc5r">View public source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="pilot-results">
+          <dl class="pilot-totals">
+            <div><dt>Observations approved</dt><dd>4</dd></div>
+            <div><dt>Activities verified</dt><dd>3</dd></div>
+          </dl>
+          <table>
+            <caption>Reported progress in the pilot</caption>
+            <tbody>
+              <tr><th scope="row">Van Cortlandt Greenhouse</th><td>76.36%</td></tr>
+              <tr><th scope="row">Socrates Sculpture Park Seawall</th><td>10.25%</td></tr>
+              <tr><th scope="row">Riverside Transfer Bridge</th><td>100%</td></tr>
+            </tbody>
+          </table>
+          <p class="pilot-date">Status reported 10 December 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail site-section get-started" aria-labelledby="start-title">
+      <div>
+        <h2 id="start-title">Try SiteSync with a sample project.</h2>
+        <p>Explore a baseline schedule, mixed field reports and a planner’s review queue.</p>
+      </div>
+      <a class="site-button dark" href="/workspace#imports">Browse sample files <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="rail footer-inner">
+      <a class="wordmark" href="/" aria-label="SiteSync home"><img src="/icon.svg" alt="" width="30" height="30"><span>SiteSync</span></a>
+      <p>Built for Oil India Limited’s SIH 26122 challenge.</p>
+      <a class="quiet-link" href="/samples/primavera_sample.xer">Download sample XER <span aria-hidden="true">↓</span></a>
+    </div>
+  </footer>
+</body>
+</html>

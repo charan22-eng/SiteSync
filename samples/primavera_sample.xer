@@ -1,0 +1,31 @@
+ERMHDR	23.12	2026-12-10	Project	SITE-SYNC	Synthetic	USD
+%T	PROJECT
+%F	proj_id	proj_short_name
+%R	11	P6-DEMO
+%T	PROJWBS
+%F	wbs_id	proj_id	parent_wbs_id	wbs_short_name	wbs_name
+%R	10	11		P6-DEMO	Synthetic process upgrade
+%R	20	11	10	EXEC	Execution
+%R	30	11	20	UTIL	Utilities
+%R	40	11	30	LINE24	Cooling line 24
+%R	50	11	40	TEST	Testing
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_code_type
+%R	100	Discipline
+%R	200	Location
+%T	ACTVCODE
+%F	actv_code_id	actv_code_type_id	short_name	actv_code_name
+%R	110	100	PIP	Piping
+%R	210	200	UTIL	Utility Block
+%T	TASK
+%F	task_id	proj_id	wbs_id	task_code	task_name	task_type	status_code	target_start_date	target_end_date	complete_pct_type	act_start_date	act_end_date	phys_complete_pct	remain_drtn_hr_cnt
+%R	501	11	40	PIP-101	Erect cooling pipe line 24	TT_Task	TK_NotStart	2026-12-09 08:00	2026-12-11 17:00	CP_Phys			0	24
+%R	502	11	50	PIP-102	Pressure test cooling pipe line 24	TT_Task	TK_NotStart	2026-12-12 08:00	2026-12-13 17:00	CP_Phys			0	16
+%R	503	11	30	P6-SUM	Utilities summary	TT_WBS	TK_NotStart	2026-12-09 08:00	2026-12-13 17:00	CP_Phys			0	40
+%T	TASKACTV
+%F	task_id	actv_code_id	actv_code_type_id	proj_id
+%R	501	110	100	11
+%R	501	210	200	11
+%R	502	110	100	11
+%R	502	210	200	11
+%E

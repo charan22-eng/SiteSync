@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="workspace-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Reconcile field reports with a baseline schedule, review matches and verify a Primavera P6 handoff.">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>SiteSync · Schedule workspace</title>
+  <link rel="icon" href="/workspace-icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/archivo-narrow.woff2">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body class="app">
+  <a class="skip" href="#main">Skip to workspace</a>
+  <main id="main" tabindex="-1">
+    <header class="top"><div class="identity">
+      <a class="wordmark" href="/" aria-label="SiteSync home"><img src="/workspace-icon.svg" alt="" width="33" height="33">SiteSync</a>
+      <div class="eyebrow"><span id="project-title">Workspace</span><span class="path-divider" aria-hidden="true"></span><span id="path-title">Schedule</span></div></div><div class="top-actions">
+      <span class="signal"><i aria-hidden="true"></i><span id="connection-label">Local workspace</span></span>
+      <button type="button" class="button secondary" id="agent-button">Time agent</button>
+      <button type="button" class="button secondary" id="quick-button">Log progress</button>
+      <button type="button" class="button secondary" id="offline-button" hidden>Saved on device</button>
+      <button type="button" class="button primary" id="import-button">Import file</button>
+    </div></header>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="workspace" aria-label="Current workspace view" aria-busy="true">
+      <div class="workspace-loading"><p>Loading workspace…</p><div aria-hidden="true"></div><div aria-hidden="true"></div><div aria-hidden="true"></div></div>
+    </section>
+  </main>
+  <nav id="workspace-nav" class="dock" aria-label="Workspace views">
+    <button type="button" data-view="schedule" aria-current="page"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-grid" aria-hidden="true"></span>Schedule</button>
+    <button type="button" data-view="review" aria-label="Review queue"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-inbox" aria-hidden="true"></span>Review <span class="badge-count" id="nav-pending" hidden>0</span></button>
+    <button type="button" data-view="imports"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-upload" aria-hidden="true"></span>Imports</button>
+    <button type="button" id="workspace-nav-toggle" class="workspace-toggle" aria-controls="dock-extra" aria-expanded="false" hidden><span class="more-icon" aria-hidden="true">•••</span>Views</button>
+    <div id="dock-extra">
+      <button type="button" data-view="p6"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-exchange" aria-hidden="true">⇄</span>P6 handoff</button>
+      <button type="button" data-view="field"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-field" aria-hidden="true"></span>Field controls</button>
+      <button type="button" data-view="memory"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-clock" aria-hidden="true"></span>Execution history</button>
+      <button type="button" data-view="audit"><i class="dock-light" aria-hidden="true"></i><span class="nav-symbol symbol-list" aria-hidden="true"></span>Audit trail</button>
+    </div>
+  </nav>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <div class="dialog-head"><h2 id="import-title">Import a file</h2><button type="button" class="close" data-close="import-dialog" aria-label="Close import dialog">×</button></div>
+      <label for="import-profile">Source format</label>
+      <select id="import-profile" name="profile">
+        <option value="schedule">Baseline schedule (CSV, XLSX, XER, XML)</option>
+        <option value="civil">Civil daily report (CSV / XLSX)</option>
+        <option value="mep">MEP weekly report (CSV / XLSX)</option>
+        <option value="diary">Supervisor diary (TXT)</option>
+        <option value="text">Daily report prose (TXT)</option>
+        <option value="scan">Scanned diary (PNG / JPEG)</option>
+      </select>
+      <label for="import-file">Choose a file</label>
+      <input id="import-file" type="file" required name="file" accept=".csv,.xlsx,.xer,.xml">
+      <p id="import-format-help" class="muted compact">Max 2 MB. Dates use YYYY-MM-DD and times use the site clock.</p>
+      <details id="import-defaults" class="import-defaults" hidden>
+        <summary>Discipline and location defaults</summary>
+        <p class="muted compact">Used when a native schedule or prose report omits this context.</p>
+        <div class="fields"><label>Default discipline<select name="team" id="import-team"><option value="">Unspecified</option></select></label>
+        <label>Default location<input name="zone" maxlength="60" placeholder="Utility Block"></label></div>
+      </details>
+      <label id="import-auto-label" class="check" hidden><input type="checkbox" name="auto_apply" checked> Apply high-confidence actuals automatically</label>
+      <p id="import-error" class="inline-error" role="alert"></p>
+      <div class="dialog-actions"><a href="/samples/baseline.csv" id="template-link">Download sample</a><button class="button primary" type="submit">Import file</button></div>
+    </form>
+  </dialog>
+  <dialog id="agent-dialog" aria-labelledby="agent-title">
+    <div class="dialog-head"><div><h2 id="agent-title">Time agent</h2><p id="agent-mode" class="muted compact"></p></div><button type="button" class="close" data-close="agent-dialog" aria-label="Close time agent">×</button></div>
+    <div id="agent-chat" class="agent-chat" role="log" aria-label="Field conversation" aria-live="polite"></div>
+    <form id="agent-form">
+      <div class="fields"><label>Report language<select id="agent-language" name="language"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="as">অসমীয়া (Assamese)</option></select></label>
+      <div class="record-actions"><button type="button" class="button secondary" id="agent-voice" hidden>Dictate update</button></div></div>
+      <label for="agent-message">Your update</label>
+      <textarea id="agent-message" name="message" maxlength="800" rows="3" required placeholder="Civil at South Yard started backfilling the south trench today at 08:00."></textarea>
+      <div class="record-actions"><button type="submit" id="agent-send" class="button primary">Send</button><button type="button" class="button secondary" id="agent-reset">Start over</button></div>
+    </form>
+    <section id="agent-preview" class="agent-preview" aria-label="Evidence to confirm" hidden>
+      <h3>Confirm extracted details</h3>
+      <dl id="agent-fields" class="summary-fields"></dl>
+      <p id="agent-match" class="compact muted"></p>
+      <label class="check"><input type="checkbox" id="agent-auto" checked> Apply automatically if the match is high confidence</label>
+      <button type="button" id="agent-save" class="button primary">Confirm and save</button>
+    </section>
+    <p id="agent-error" class="inline-error" role="alert"></p>
+  </dialog>
+  <dialog id="quick-dialog" class="field-dialog" aria-labelledby="quick-title">
+    <form id="quick-form">
+      <div class="dialog-head"><h2 id="quick-title">Log site progress</h2><button type="button" class="close" data-close="quick-dialog" aria-label="Close field log">×</button></div>
+      <p class="muted compact">Enter what you observed. A planner approves it before it changes the schedule.</p>
+      <fieldset><legend>Observation</legend><div class="fields">
+        <label>Report reference<input name="reference" placeholder="E-104" required maxlength="45"></label>
+        <label>Observation date<input name="observed" type="date" required></label>
+        <label>Discipline<select name="team" id="quick-team"><option>Civil</option><option>Piping</option><option>Static Equipment</option><option>Rotating Equipment</option><option>Electrical</option><option>Instrumentation</option><option>HSE</option><option>Mechanical</option></select></label>
+        <label>Location<input name="zone" placeholder="North Pad" required maxlength="60"></label>
+        <label class="span">Activity<input name="activity" placeholder="Poured north foundation" required maxlength="160"></label>
+        <label>Activity ID (optional)<input name="wbs" placeholder="CIV.120" maxlength="45"></label>
+        <label>Event<select name="event"><option value="progress">Progress</option><option value="start">Start</option><option value="finish">Finish</option></select></label>
+        <label>Completion (%)<input name="progress" type="number" min="0" max="100" step="0.01"></label>
+        <label>Observation time (site local)<input name="observed_time" type="time"></label>
+      </div></fieldset>
+      <fieldset><legend>Actual dates and times</legend><div class="fields">
+        <label>Actual start (optional)<input name="started" type="date"></label>
+        <label>Actual finish (optional)<input name="finished" type="date"></label>
+        <label>Actual start time<input name="started_time" type="time"></label>
+        <label>Actual finish time<input name="finished_time" type="time"></label>
+      </div></fieldset>
+      <fieldset><legend>Quantities and evidence</legend><div class="fields">
+        <label>Cumulative quantity<input name="quantity" type="number" min="0" step="any"></label>
+        <label>Quantity unit<input name="unit" maxlength="25" placeholder="m or joints"></label>
+        <label>Cumulative crew-hours<input name="crew_hours" type="number" min="0" step="any"></label>
+        <label>Work condition<input name="work_condition" maxlength="100" placeholder="Night shift or restricted access"></label>
+        <label class="span">Delay reason (optional)<input name="delay_reason" maxlength="100"></label>
+        <label class="span">Notes (optional)<textarea name="notes" maxlength="550" rows="2"></textarea></label>
+        <label class="span">Evidence photo (PNG or JPEG, up to 1 MB)<input name="photo" type="file" accept="image/png,image/jpeg"></label>
+      </div></fieldset>
+      <p id="quick-error" class="inline-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close="quick-dialog">Cancel</button><button class="button primary" type="submit">Send to review</button></div>
+    </form>
+  </dialog>
+  <dialog id="offline-dialog" aria-labelledby="offline-title">
+    <div class="dialog-head"><h2 id="offline-title">Saved on this device</h2><button type="button" class="close" data-close="offline-dialog" aria-label="Close saved reports">×</button></div>
+    <div id="offline-items"></div>
+    <div class="dialog-actions"><p id="offline-status" class="muted compact" role="status"></p><button type="button" class="button primary" id="offline-sync">Sync now</button></div>
+  </dialog>
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-head"><h2 id="history-title">Approved observations</h2><button type="button" class="close" data-close="history-dialog" aria-label="Close history">×</button></div>
+    <div id="history-content"></div>
+  </dialog>
+</body>
+</html>

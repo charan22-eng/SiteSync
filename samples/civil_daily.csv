@@ -1,0 +1,7 @@
+Entry ID,Work Date,WBS Code,Activity,Zone,Completion %,Remarks,Actual Start,Actual Finish
+C-001,2026-12-05,CIV.110,Excavated north trench,North Pad,65,North trench depth survey done,2026-12-03,
+C-002,2026-12-07,CIV.110,Excavated north trench,North Pad,100,Final segment signed by mock supervisor,2026-12-03,2026-12-07
+C-003,2026-12-08,,Poured concrete foundations,North Pad,55,Second pour planned for next shift,2026-12-06,
+C-004,2026-12-09,,Installed anchor bolts,North Pad,30,West-side anchors in place,2026-12-09,
+C-005,2026-12-10,CIV.999,Poured concrete foundations,North Pad,85,ID not seen in baseline. Review source before approving,,
+C-006,2026-12-10,CIV.140,Backfilled south trench,South Yard,120,Intentional invalid row for import review,,

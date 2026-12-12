@@ -1,0 +1,10 @@
+Reference: PUBLIC-DIARY
+Observed: 2026-12-10
+Team: Civil
+Zone: Manhattan
+WBS: NYC-1004
+Event: finish
+Started: 2025-01-01
+Finished: 2026-07-01
+Riverside Park South West 69th Street Transfer Bridge Reconstruction
+NYC Parks tracker 1004 updated 2026-12-10. Phase-level public record.
