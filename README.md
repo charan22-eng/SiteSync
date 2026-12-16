@@ -2,6 +2,20 @@
 
 SiteSync connects daily field evidence to L5/L6 activities for Oil India Limited Problem Statement **26122**. It captures actual starts, finishes and progress, applies eligible updates to a local project schedule, and keeps a searchable record of completed activities for future projects.
 
+[Try the public demo](https://sitesync-field-to-p6.speckledeagle16.chatgpt.site/workspace) · [Explore the P6 pilot](docs/P6_PILOT.md) · [Check the integration tests](tests/test_p6_pilot.py)
+
+## A planner’s walkthrough
+
+A supervisor reports that a crew finished a task. The planner needs to know which scheduled activity changed, what time the crew finished and where the evidence came from.
+
+| What arrives | What the planner sees in the local sample |
+| --- | --- |
+| A diary entry with clear start and finish times | Two decisions linked to the original report for `CIV.140`. |
+| A cable tray observation with a missing level | A review item that requires a planner to identify the correct activity. |
+| A spreadsheet reporting 120% completion | An import issue that keeps the invalid value out of the schedule. |
+
+The [local demonstration](#demonstrate-the-field-to-schedule-workflow) uses sample reports. The hosted demo uses public NYC Parks data and a detached Primavera file. It does not write to a live enterprise schedule.
+
 ## Run on Windows
 
 Open the **SiteSync** folder and double-click [Start_SiteSync.cmd](Start_SiteSync.cmd), or run the following with Python 3.10 or newer installed.
