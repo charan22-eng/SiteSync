@@ -660,9 +660,11 @@ class Store:
                     item.update(photo=photo_name, photo_sha256=pilot.digest(photo["content"]))
                 evidence.append(item)
             archive.writestr("working-schedule.xer", row["content"])
-            archive.writestr("approved-evidence.json", json.dumps(evidence, ensure_ascii=False, indent=2))
+            reports = json.dumps(evidence, ensure_ascii=False, indent=2).encode("utf-8")
+            archive.writestr("approved-evidence.json", reports)
             manifest = {key: row[key] for key in ("id", "source", "result", "cutoff", "planner", "created", "digest", "project_key")}
             manifest["changes"] = changes
+            manifest["evidence_sha256"] = pilot.digest(reports)
             manifest["readbacks"] = [dict(r) for r in db.execute("SELECT * FROM p6_readbacks WHERE batch=? ORDER BY id", (batch,))]
             archive.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
         return output.getvalue()

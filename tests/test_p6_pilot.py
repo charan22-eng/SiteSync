@@ -8,6 +8,7 @@ from pathlib import Path
 
 from sitesync import core, operations, pilot
 from sitesync.store import ROOT, Store
+from sitesync.verify import verify
 
 
 class PilotTests(unittest.TestCase):
@@ -57,6 +58,30 @@ class PilotTests(unittest.TestCase):
         self.assertTrue(self.store.p6_verify(batch["id"], blob, "readback.xer")["verified"])
         self.assertEqual(self.store.p6_preview()["batches"][0]["readback"], "matched")
 
+    def test_offline_handoff_rejects_corruption_and_cross_project_changes(self):
+        self.start()
+        batch = self.p6_batch()["id"]
+        blob = self.store.p6_evidence(batch)
+        self.assertEqual(verify(blob, pilot.digest(blob))["batch"], batch)
+        with self.assertRaisesRegex(ValueError, "Archive SHA"):
+            verify(blob, "0" * 64)
+        with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+            files = {name: archive.read(name) for name in archive.namelist()}
+        manifest = json.loads(files["manifest.json"])
+        for name, value, message in [
+            ("working-schedule.xer", b"bad", "Schedule SHA"),
+            ("approved-evidence.json", b"[]", "Evidence SHA"),
+            ("manifest.json", json.dumps(dict(manifest, project_key="wrong")), "Wrong project"),
+            ("extra.txt", b"unexpected", "Unexpected"),
+        ]:
+            with self.subTest(message=message):
+                buffer = io.BytesIO()
+                with zipfile.ZipFile(buffer, "w") as output:
+                    for path, content in {**files, name: value}.items():
+                        output.writestr(path, content)
+                with self.assertRaisesRegex(ValueError, message):
+                    verify(buffer.getvalue())
+
     def test_rename_requires_revision_specific_confirmation_and_identity(self):
         self.start()
         renamed = self.xer.replace(b"Erect cooling pipe line 24", b"Install spools for line 24")
@@ -79,7 +104,9 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(report, self.store.quick(data, offline=True))
         self.store.decide(report, {"action": "approve", "reviewer": "Planner", "wbs": "PIP-101"})
         batch = self.p6_batch()["id"]
-        with zipfile.ZipFile(io.BytesIO(self.store.p6_evidence(batch))) as archive:
+        blob = self.store.p6_evidence(batch)
+        self.assertEqual(verify(blob)["photos"], 1)
+        with zipfile.ZipFile(io.BytesIO(blob)) as archive:
             manifest = json.loads(archive.read("manifest.json"))
             evidence = json.loads(archive.read("approved-evidence.json"))
             self.assertEqual(manifest["digest"], pilot.digest(archive.read("working-schedule.xer")))

@@ -110,3 +110,16 @@ py -3 scripts/browser_smoke.py
 [Open the hosted SiteSync demo](https://sitesync-field-to-p6.speckledeagle16.chatgpt.site/workspace). Load the NYC Parks samples, approve four observations, publish the detached XER and upload it for read-back. The browser runs the SiteSync Python code with a tab-local SQLite workspace. Refreshing the tab preserves its state within the browser's session storage limit.
 
 The four demonstration inputs in `samples/parks-pilot` come from the public pilot described in [P6 pilot](docs/P6_PILOT.md). Build from the project root with `py -3 -m scripts.build_public_demo`. The public artifact uses `public-demo/dist`. Run `py -3 -m scripts.hosted_demo_smoke https://sitesync-field-to-p6.speckledeagle16.chatgpt.site` to check the hosted workflow in isolated visitors' browsers.
+
+## Verify a P6 handoff offline
+
+From the repository root, check a newly exported evidence ZIP before importing the schedule into a working copy.
+
+```sh
+python -m sitesync.verify batch.zip
+python -m sitesync.verify batch.zip --sha256 EXPECTED_ZIP_HASH
+```
+
+The command reads the ZIP without extracting files. It checks project identity, activity IDs, published field values, report references and SHA-256 hashes for the XER, reports and attached photos. Success returns JSON with the batch ID, counts and ZIP hash. A failed check exits with code 1. Both compressed and expanded sizes are capped at 128 MiB. Re-export older packs that lack the report digest.
+
+Internal hashes detect accidental changes. To check the sender's exact file, obtain the ZIP hash through a separate trusted channel. After importing, still run the P6 readback comparison to catch changes made during import.
