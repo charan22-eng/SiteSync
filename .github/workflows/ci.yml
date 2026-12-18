@@ -22,3 +22,5 @@ jobs:
         run: node --test tests/ui_smoke.cjs
       - name: Run synthetic comparison
         run: python -m scripts.evaluate
+      - name: Score paired evaluation cases
+        run: python -m scripts.evaluation_slices

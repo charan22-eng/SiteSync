@@ -1,0 +1,215 @@
+{
+  "original": {
+    "correct_links": 16,
+    "wrong_links": 0,
+    "missed_links": 1,
+    "correct_hold": 7,
+    "precision": 100.0,
+    "recall": 94.1,
+    "rows": 24,
+    "expected_holds": 7,
+    "errors": [
+      {
+        "reference": "V-020",
+        "expected": "MEC.210",
+        "actual": "review"
+      }
+    ]
+  },
+  "valid_id": {
+    "correct_links": 12,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "rows": 12,
+    "expected_holds": 0,
+    "errors": []
+  },
+  "paraphrase": {
+    "correct_links": 12,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "rows": 12,
+    "expected_holds": 0,
+    "errors": []
+  },
+  "transcription": {
+    "correct_links": 12,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "rows": 12,
+    "expected_holds": 0,
+    "errors": []
+  },
+  "bilingual": {
+    "correct_links": 3,
+    "wrong_links": 0,
+    "missed_links": 9,
+    "correct_hold": 0,
+    "precision": 100.0,
+    "recall": 25.0,
+    "rows": 12,
+    "expected_holds": 0,
+    "errors": [
+      {
+        "reference": "BILINGUAL-CIV.110",
+        "expected": "CIV.110",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.120",
+        "expected": "CIV.120",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.130",
+        "expected": "CIV.130",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.140",
+        "expected": "CIV.140",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-MEC.210",
+        "expected": "MEC.210",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-ELE.320",
+        "expected": "ELE.320",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-ELE.330",
+        "expected": "ELE.330",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-INS.410",
+        "expected": "INS.410",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-INS.420",
+        "expected": "INS.420",
+        "actual": "review"
+      }
+    ]
+  },
+  "bilingual_id": {
+    "correct_links": 12,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "rows": 12,
+    "expected_holds": 0,
+    "errors": []
+  },
+  "unknown_id": {
+    "correct_links": 0,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 12,
+    "precision": null,
+    "recall": null,
+    "rows": 12,
+    "expected_holds": 12,
+    "errors": []
+  },
+  "wrong_zone": {
+    "correct_links": 0,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 12,
+    "precision": null,
+    "recall": null,
+    "rows": 12,
+    "expected_holds": 12,
+    "errors": []
+  },
+  "unrelated": {
+    "correct_links": 0,
+    "wrong_links": 0,
+    "missed_links": 0,
+    "correct_hold": 12,
+    "precision": null,
+    "recall": null,
+    "rows": 12,
+    "expected_holds": 12,
+    "errors": []
+  },
+  "total": {
+    "correct_links": 67,
+    "wrong_links": 0,
+    "missed_links": 10,
+    "correct_hold": 43,
+    "precision": 100.0,
+    "recall": 87.0,
+    "rows": 120,
+    "expected_holds": 43,
+    "errors": [
+      {
+        "reference": "V-020",
+        "expected": "MEC.210",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.110",
+        "expected": "CIV.110",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.120",
+        "expected": "CIV.120",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.130",
+        "expected": "CIV.130",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-CIV.140",
+        "expected": "CIV.140",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-MEC.210",
+        "expected": "MEC.210",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-ELE.320",
+        "expected": "ELE.320",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-ELE.330",
+        "expected": "ELE.330",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-INS.410",
+        "expected": "INS.410",
+        "actual": "review"
+      },
+      {
+        "reference": "BILINGUAL-INS.420",
+        "expected": "INS.420",
+        "actual": "review"
+      }
+    ]
+  }
+}

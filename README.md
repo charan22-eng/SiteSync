@@ -89,11 +89,33 @@ SiteSync applies actuals to its local schedule and exposes an incremental JSON f
 
 See the [problem-statement verification](docs/VERIFICATION.md), [input formats](docs/FORMATS.md) and [architecture and integration contract](docs/ARCHITECTURE.md).
 
+## How often does SiteSync recommend the right activity?
+
+[Inspect the labels and variants](scripts/evaluation_slices.py) · [Review every missed link](samples/evaluation_results.json)
+
+The original 24 reports remain unchanged. Eight controlled variations of each of 12 activities add 96 synthetic cases. Each case asks whether to recommend an activity or hold the report for a planner.
+
+| Scenario | Correct links / expected | Correct holds / expected |
+| --- | ---: | ---: |
+| Original reports | 16 / 17 | 7 / 7 |
+| English paraphrase with ID | 12 / 12 | — |
+| Same paraphrase without ID | 12 / 12 | — |
+| Mixed case, spacing and punctuation | 12 / 12 | — |
+| Hindi or mixed-language note without ID | 3 / 12 | — |
+| Same note with ID | 12 / 12 | — |
+| Unknown ID, conflicting zone or unrelated work | — | 36 / 36 |
+| **Total** | **67 / 77** | **43 / 43** |
+
+The matcher made zero wrong recommendations. Ten linkable reports went to review, giving **87.0% recall** and **100% precision** on this set. Nine misses came from Hindi or mixed-language notes without an activity ID. For a multilingual pilot, capture the activity ID at the source and keep planner review available.
+
+These paired examples share a schedule and are correlated. They test recommendation behavior on text. They cannot establish field accuracy, handwriting recognition or whether an update should be applied automatically. Metrics with no eligible cases appear as null in JSON.
+
 ## Re-run the checks
 
 ```powershell
 py -3 -m unittest discover -s tests -v
 py -3 -m scripts.evaluate
+py -3 -m scripts.evaluation_slices
 node --test tests/ui_smoke.cjs
 ```
 
