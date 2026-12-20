@@ -44,3 +44,18 @@ node --test tests/ui_smoke.cjs
 ```
 
 For independent MPXJ verification, install `mpxj` and `jpype1` into a dedicated Python environment with Java available, then add `--mpxj` to the public pilot command. Set `SITESYNC_JVM` to the installed `jvm.dll` if JPype needs an explicit JVM path on Windows. The normal application and its file comparison do not require Java.
+
+## Compare manual and assisted review with a planner
+
+This optional exercise uses 24 synthetic reports. No field measurements have been collected by the script. From the repository root, prepare a new local session for each consenting reviewer.
+
+```sh
+python -m scripts.review_pilot prepare data/session01
+python -m scripts.review_pilot prepare data/session02 --reverse
+```
+
+1. Give the reviewer [the baseline](../samples/baseline.csv) and one sheet at a time. Each sheet has 12 reports. Only the assisted sheet includes suggestions. Keep the answer key separate.
+2. Ask for a final activity ID or `REVIEW` in each decision cell. Leave all references intact. Time each sheet from opening to the last decision and save as UTF-8 CSV. Record interruptions separately.
+3. Start the second reviewer with the assisted sheet. The reversed session swaps the two case sets between modes. Use a fresh reviewer for each session to avoid recall.
+4. Run `python -m scripts.review_pilot score data/session01`. Compare the time per report alongside wrong links, correct holds and unnecessary reviews. Stop and inspect incorrect assignments before considering automation.
+5. Ask which suggestion was hardest to trust and what evidence would have changed the decision. Keep notes and timings local. Report anonymized aggregates only with permission. Include reviewer count, order and case mix. This exercise measures a synthetic review task, not project delivery time.
