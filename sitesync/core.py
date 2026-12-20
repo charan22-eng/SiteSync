@@ -414,7 +414,25 @@ SYNONYMS = {
 STOP = {"a", "an", "at", "for", "the", "of", "in", "and", "on", "with", "work", "done", "to"}
 
 
+# Normalize complete field terms only. Keep the original report for review.
+FIELD_TERMS = {
+    "उत्तर": "north", "दक्षिण": "south", "खाई": "trench", "खुदाई": "excavation",
+    "नींव": "foundation", "कंक्रीट": "concrete", "एंकर": "anchor", "बोल्ट": "bolt",
+    "कूलिंग": "cooling", "पाइप": "pipe", "लाइन": "line", "वेल्डिंग": "welding",
+    "लेवल": "level", "मंजिल": "level", "मंज़िल": "level", "ट्रे": "tray",
+    "कंट्रोल": "control", "केबल": "cable", "फ्लो": "flow", "मीटर": "meter",
+    "तापमान": "temperature", "सेंसर": "sensor", "परीक्षण": "test",
+    "दबाव": "pressure", "भाप": "steam",
+}
+
+
+def normalize_terms(text):
+    text = re.sub(r"[०-९]", lambda m: str(int(m[0])), text)
+    return re.sub(r"[\u0900-\u0963\u0971-\u097f]+", lambda m: " " + FIELD_TERMS.get(m[0], m[0]) + " ", text)
+
+
 def tokens(value):
+    value = normalize_terms(value)
     value = re.sub(r"\blev[ -]?([0-9]+)\b", r"level \1", value.casefold())
     return {SYNONYMS.get(w, w) for w in re.findall(r"[a-z0-9]+", value) if w not in STOP}
 
@@ -424,6 +442,7 @@ def place(s):
 
 
 def conflicting_assets(first, second):
+    first, second = normalize_terms(first), normalize_terms(second)
     pattern = r"\b(line|level|train|unit)\s*[- ]?\s*(\d+[a-z]?)\b"
     first = re.sub(r"\blev\b", "level", first.casefold())
     second = re.sub(r"\blev\b", "level", second.casefold())
@@ -432,7 +451,7 @@ def conflicting_assets(first, second):
 
 
 def multiple_activities(entry, tasks):
-    clauses = re.split(r"\s+and\s+|[;]", entry["activity"], flags=re.I)
+    clauses = re.split(r"\s+(?:and|और)\s+|[;]", entry["activity"], flags=re.I)
     if len(clauses) < 2:
         return False
     matches = set()
@@ -508,6 +527,9 @@ def suggest(entry, tasks):
 
 
 def automatic_candidate(entry, tag, candidates):
+    # The glossary covers activity terms only, not completion or negation.
+    if re.search(r"[\u0900-\u097f]", entry["activity"]):
+        return None
     if not candidates or not (entry["started"] or entry["finished"]):
         return None
     best = candidates[0]

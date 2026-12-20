@@ -50,35 +50,15 @@
     "errors": []
   },
   "bilingual": {
-    "correct_links": 3,
+    "correct_links": 8,
     "wrong_links": 0,
-    "missed_links": 9,
+    "missed_links": 4,
     "correct_hold": 0,
     "precision": 100.0,
-    "recall": 25.0,
+    "recall": 66.7,
     "rows": 12,
     "expected_holds": 0,
     "errors": [
-      {
-        "reference": "BILINGUAL-CIV.110",
-        "expected": "CIV.110",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.120",
-        "expected": "CIV.120",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.130",
-        "expected": "CIV.130",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.140",
-        "expected": "CIV.140",
-        "actual": "review"
-      },
       {
         "reference": "BILINGUAL-MEC.210",
         "expected": "MEC.210",
@@ -92,11 +72,6 @@
       {
         "reference": "BILINGUAL-ELE.330",
         "expected": "ELE.330",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-INS.410",
-        "expected": "INS.410",
         "actual": "review"
       },
       {
@@ -151,38 +126,18 @@
     "errors": []
   },
   "total": {
-    "correct_links": 67,
+    "correct_links": 72,
     "wrong_links": 0,
-    "missed_links": 10,
+    "missed_links": 5,
     "correct_hold": 43,
     "precision": 100.0,
-    "recall": 87.0,
+    "recall": 93.5,
     "rows": 120,
     "expected_holds": 43,
     "errors": [
       {
         "reference": "V-020",
         "expected": "MEC.210",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.110",
-        "expected": "CIV.110",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.120",
-        "expected": "CIV.120",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.130",
-        "expected": "CIV.130",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-CIV.140",
-        "expected": "CIV.140",
         "actual": "review"
       },
       {
@@ -198,11 +153,6 @@
       {
         "reference": "BILINGUAL-ELE.330",
         "expected": "ELE.330",
-        "actual": "review"
-      },
-      {
-        "reference": "BILINGUAL-INS.410",
-        "expected": "INS.410",
         "actual": "review"
       },
       {

@@ -28,10 +28,19 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(total["rows"], 120)
         self.assertEqual(total["wrong_links"], 0, total["errors"])
         self.assertEqual(total["correct_hold"], 43)
-        for label, minimum in {"original": 16, "bilingual": 3, "bilingual_id": 12,
+        for label, minimum in {"original": 16, "bilingual": 8, "bilingual_id": 12,
                                "valid_id": 12, "paraphrase": 12, "transcription": 12}.items():
             self.assertGreaterEqual(results[label]["correct_links"], minimum, label)
         for label in ("unknown_id", "wrong_zone", "unrelated"):
             self.assertIsNone(results[label]["recall"])
             self.assertIsNone(results[label]["precision"])
             self.assertEqual(results[label]["correct_hold"], 12)
+
+    def test_hindi_terms_preserve_asset_numbers_and_require_review(self):
+        from sitesync.core import automatic_candidate, conflicting_assets, tokens
+        self.assertTrue(conflicting_assets("लाइन २५", "pipe line 24"))
+        self.assertFalse(conflicting_assets("लाइन २४", "pipe line 24"))
+        self.assertEqual(tokens("उत्तर की खाई"), {"north", "trench"})
+        self.assertNotIn("line", tokens("लाइनमैन"))
+        entry = {"activity": "लाइन २४ का परीक्षण नहीं हुआ", "started": True}
+        self.assertIsNone(automatic_candidate(entry, "Exact WBS", [{"text_similarity": 1}]))

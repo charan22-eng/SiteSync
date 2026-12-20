@@ -101,12 +101,12 @@ The original 24 reports remain unchanged. Eight controlled variations of each of
 | English paraphrase with ID | 12 / 12 | — |
 | Same paraphrase without ID | 12 / 12 | — |
 | Mixed case, spacing and punctuation | 12 / 12 | — |
-| Hindi or mixed-language note without ID | 3 / 12 | — |
+| Hindi or mixed-language note without ID | 8 / 12 | — |
 | Same note with ID | 12 / 12 | — |
 | Unknown ID, conflicting zone or unrelated work | — | 36 / 36 |
-| **Total** | **67 / 77** | **43 / 43** |
+| **Total** | **72 / 77** | **43 / 43** |
 
-The matcher made zero wrong recommendations. Ten linkable reports went to review, giving **87.0% recall** and **100% precision** on this set. Nine misses came from Hindi or mixed-language notes without an activity ID. For a multilingual pilot, capture the activity ID at the source and keep planner review available.
+The matcher made zero wrong recommendations. Five linkable reports went to review, giving **93.5% recall** and **100% precision** on this set. A small Hindi field glossary and Devanagari digit normalization raised matches without an ID from 3 to 8 of 12. These examples informed the glossary, so this is a regression result on known cases. The glossary does not interpret negation or completion. Reports with Devanagari text require human confirmation even when the ID matches. For a multilingual pilot, capture the activity ID at the source and keep planner review available.
 
 These paired examples share a schedule and are correlated. They test recommendation behavior on text. They cannot establish field accuracy, handwriting recognition or whether an update should be applied automatically. Metrics with no eligible cases appear as null in JSON.
 
