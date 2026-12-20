@@ -110,6 +110,21 @@ The matcher made zero wrong recommendations. Five linkable reports went to revie
 
 These paired examples share a schedule and are correlated. They test recommendation behavior on text. They cannot establish field accuracy, handwriting recognition or whether an update should be applied automatically. Metrics with no eligible cases appear as null in JSON.
 
+### Can a correct link still produce an incorrect date?
+
+Yes. In a second [synthetic schedule](scripts/field_notes.py), eight reports named the right activity and supplied a finish date while the wording said "not completed". All eight previously qualified for automatic application. The new check keeps the activity suggestion for the planner and withholds all eight dates. It checks both activity text and remarks. Devanagari text also requires confirmation. This conservative rule can hold valid updates and cannot interpret every construction phrase.
+
+| New notes | Correct suggestions | Wrong suggestions | No suggestion | Automatic dates |
+| --- | ---: | ---: | ---: | ---: |
+| Hindi without ID | 4 | 0 | 4 | 0 |
+| Hindi with ID | 8 | 0 | 0 | 0 |
+| Mixed language | 8 | 0 | 0 | 0 |
+| Ambiguous or conflicting asset | 0 | 0 | 8 | 0 |
+| Contradictory finish, English | 8 | 0 | 0 | 0 |
+| Contradictory finish, Hindi and English | 8 | 0 | 0 | 0 |
+
+Run `python -m scripts.field_notes` and compare with [the recorded results](samples/field_notes.json). These 48 authored examples use eight new tasks. They are separate from the earlier 120 cases and have no independent field reviewer. The [import regression test](tests/test_field_notes.py) checks the persisted schedule as well as the review queue.
+
 ## Re-run the checks
 
 ```powershell

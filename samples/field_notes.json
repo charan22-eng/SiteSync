@@ -1,0 +1,44 @@
+{
+  "ambiguous": {
+    "cases": 8,
+    "correct_links": 0,
+    "wrong_links": 0,
+    "held": 8,
+    "automatic": 0
+  },
+  "hindi": {
+    "cases": 8,
+    "correct_links": 4,
+    "wrong_links": 0,
+    "held": 4,
+    "automatic": 0
+  },
+  "hindi_id": {
+    "cases": 8,
+    "correct_links": 8,
+    "wrong_links": 0,
+    "held": 0,
+    "automatic": 0
+  },
+  "mixed": {
+    "cases": 8,
+    "correct_links": 8,
+    "wrong_links": 0,
+    "held": 0,
+    "automatic": 0
+  },
+  "negated": {
+    "cases": 8,
+    "correct_links": 8,
+    "wrong_links": 0,
+    "held": 0,
+    "automatic": 0
+  },
+  "negated_hi": {
+    "cases": 8,
+    "correct_links": 8,
+    "wrong_links": 0,
+    "held": 0,
+    "automatic": 0
+  }
+}

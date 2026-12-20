@@ -526,9 +526,21 @@ def suggest(entry, tasks):
     return "Needs review", items
 
 
+def date_review_reason(entry):
+    """A confident activity match alone cannot establish an actual date."""
+    note = entry["notes"] if "notes" in entry.keys() else ""
+    words = (entry["activity"] + " " + (note or "")).casefold()
+    if re.search(r"[\u0900-\u097f]", words):
+        return "Confirm the reported dates with a planner. The glossary only identifies activities."
+    if re.search(r"\b(?:not|never|unfinished|incomplete|cancelled|canceled|postponed|"
+                 r"pending|planned|scheduled|tentative|awaiting|blocked|on hold|no progress|"
+                 r"no work|no start|no finish)\b|n['’]t\b", words):
+        return "The wording may contradict the reported dates. Confirm the actual work with the crew."
+    return ""
+
+
 def automatic_candidate(entry, tag, candidates):
-    # The glossary covers activity terms only, not completion or negation.
-    if re.search(r"[\u0900-\u097f]", entry["activity"]):
+    if date_review_reason(entry):
         return None
     if not candidates or not (entry["started"] or entry["finished"]):
         return None

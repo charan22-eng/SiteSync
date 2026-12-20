@@ -315,7 +315,7 @@ class Store:
             tag, candidates = core.suggest(dict(entry), tasks)
             if entry["id"] in new_ids:
                 candidate = core.automatic_candidate(entry, tag, candidates)
-                reason = "The match or actual dates need planner review."
+                reason = core.date_review_reason(entry) or "The match or actual dates need planner review."
                 if candidate:
                     wbs = candidate["wbs"]
                     if wbs in blocked:
